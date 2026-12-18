@@ -1669,7 +1669,7 @@ function evalBestCardPlay(ai, pl, opts) {
         let bestOpt = null;
         enemies.forEach(function(t) {
           const tv = evalMinionValue(t);
-                    if (!t.divineShield && t.hp <= 2) { const s = 18 + tv * 2.2; if (!bestOpt || s > bestOpt.s) bestOpt = { s:s, t:t, ch:0 }; }
+          if (!t.divineShield && t.hp <= 2) { const s = 18 + tv * 2.2; if (!bestOpt || s > bestOpt.s) bestOpt = { s:s, t:t, ch:0 }; }
           const silGain = tv - (CARD_DB[t.cardId].atk * 1.2 + Math.min(t.hp, CARD_DB[t.cardId].hp));
           if (silGain >= 3.2 || (t.taunt && pl.hp <= 15)) { const s = 16 + silGain * 2.5; if (!bestOpt || s > bestOpt.s) bestOpt = { s:s, t:t, ch:1 }; }
         });
